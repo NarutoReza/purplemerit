@@ -1,0 +1,911 @@
+.modal-overlay {
+  position: fixed;
+  inset: 0;
+  background-color: rgba(0, 0, 0, 0.4);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 1000;
+}
+
+.auth-modal {
+  background: #fff;
+  border-radius: 24px;
+  padding: 48px;
+  width: 38.89vw;
+  border: 1px solid #E2E0E6;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 24px;
+}
+
+.auth-logo-circle {
+  width: 72px;
+  height: 72px;
+  border-radius: 50%;
+  background: repeating-conic-gradient(#d0d0d0 0% 25%, #e8e8e8 0% 50%) 50% / 8px 8px;
+}
+
+.auth-modal-header {
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 4px;
+}
+
+.auth-modal-title {
+  font-family: 'Geist', sans-serif;
+  font-size: 20px;
+  font-weight: 600;
+  color: #353241;
+}
+
+.auth-modal-subtitle {
+  font-family: 'Geist', sans-serif;
+  font-size: 16px;
+  font-weight: 400;
+  color: #5F5F69;
+}
+
+.auth-modal-form {
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+}
+
+.auth-field-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.auth-field-header label {
+  font-family: 'Geist', sans-serif;
+  font-size: 16px;
+  font-weight: 600;
+  color: #353241;
+}
+
+.auth-mobile-link {
+  background: none;
+  border: none;
+  font-family: 'Geist', sans-serif;
+  font-size: 16px;
+  font-weight: 600;
+  color: #5F5F69;
+  cursor: pointer;
+  padding: 0;
+  display: flex;
+  align-items: center;
+  gap: 4px;
+}
+
+.auth-mobile-icon {
+  width: 16px;
+  height: 16px;
+}
+
+.auth-mobile-link:hover {
+  color: #353241;
+}
+
+.auth-input {
+  width: 100%;
+  height: 56px;
+  padding: 0 14px;
+  border: 1px solid #E2E0E6;
+  border-radius: 8px;
+  font-family: 'Geist', sans-serif;
+  font-size: 16px;
+  font-weight: 400;
+  color: #353241;
+  outline: none;
+}
+
+.auth-input::placeholder {
+  font-family: 'Geist', sans-serif;
+  font-size: 16px;
+  font-weight: 400;
+  color: #6C6C77;
+}
+
+.auth-input:focus {
+  border-color: #353241;
+}
+
+.auth-input-error {
+  border-color: #e53935;
+}
+
+.auth-input-error:focus {
+  border-color: #e53935;
+}
+
+.auth-phone-wrapper {
+  width: 100%;
+  height: 56px;
+  border: 1px solid #E2E0E6;
+  border-radius: 8px;
+  display: flex;
+  align-items: center;
+  padding: 0 14px;
+  gap: 8px;
+}
+
+.auth-phone-wrapper:focus-within {
+  border-color: #353241;
+}
+
+.auth-phone-prefix {
+  font-family: 'Geist', sans-serif;
+  font-size: 16px;
+  font-weight: 400;
+  color: #353241;
+  flex-shrink: 0;
+}
+
+.auth-phone-input {
+  flex: 1;
+  border: none;
+  outline: none;
+  font-family: 'Geist', sans-serif;
+  font-size: 16px;
+  font-weight: 400;
+  color: #353241;
+  background: transparent;
+}
+
+.auth-phone-input::placeholder {
+  font-family: 'Geist', sans-serif;
+  font-size: 16px;
+  font-weight: 400;
+  color: #6C6C77;
+}
+
+/* OTP step */
+
+.auth-otp-header {
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.auth-otp-title {
+  font-family: 'Geist', sans-serif;
+  font-size: 18px;
+  font-weight: 500;
+  color: #353241;
+}
+
+.auth-otp-subtitle {
+  font-family: 'Geist', sans-serif;
+  font-size: 16px;
+  font-weight: 400;
+  color: #5F5F69;
+}
+
+.auth-otp-form {
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+}
+
+.auth-otp-inputs {
+  display: flex;
+  justify-content: space-between;
+  width: 100%;
+}
+
+.auth-otp-box {
+  width: 56px;
+  height: 56px;
+  border: 1px solid #E2E0E6;
+  border-radius: 8px;
+  font-family: 'Geist', sans-serif;
+  font-size: 24px;
+  font-weight: 600;
+  color: #353241;
+  text-align: center;
+  outline: none;
+  background: transparent;
+}
+
+.auth-otp-box:focus {
+  border-color: #353241;
+}
+
+.auth-otp-box-error {
+  border-color: #e53935;
+}
+
+.auth-otp-box-error:focus {
+  border-color: #e53935;
+}
+
+.auth-otp-resend {
+  font-family: 'Geist', sans-serif;
+  font-size: 12px;
+  font-weight: 400;
+  color: #5F5F69;
+  text-align: center;
+}
+
+.auth-otp-resend-timer {
+  font-weight: 600;
+  color: #353241;
+}
+
+.auth-otp-resend-btn {
+  background: none;
+  border: none;
+  font-family: 'Geist', sans-serif;
+  font-size: 12px;
+  font-weight: 600;
+  color: #353241;
+  cursor: pointer;
+  padding: 0;
+  text-decoration: underline;
+}
+
+.auth-error {
+  font-size: 13px;
+  color: #e53935;
+}
+
+.auth-btn-continue {
+  width: 100%;
+  height: 48px;
+  padding: 8px 24px;
+  background-color: #E5E5E8;
+  color: #A6A6AD;
+  border: none;
+  border-radius: 8px;
+  font-family: 'Geist', sans-serif;
+  font-size: 16px;
+  font-weight: 600;
+  cursor: not-allowed;
+}
+
+.auth-btn-continue.auth-btn-enabled {
+  background-color: #18171D;
+  color: #FFFFFF;
+  cursor: pointer;
+}
+
+.auth-btn-continue.auth-btn-enabled:hover {
+  background-color: #2a2930;
+}
+
+.auth-divider {
+  width: 100%;
+  border: none;
+  border-top: 1px solid #F0EEEB;
+}
+
+.auth-social-buttons {
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.auth-btn-social {
+  width: 100%;
+  padding: 8px 24px;
+  background: #FAFAF8;
+  border: 1px solid #E2E0E6;
+  border-radius: 12px;
+  font-family: 'Geist', sans-serif;
+  font-size: 16px;
+  font-weight: 600;
+  color: #353241;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+}
+
+.auth-btn-social:hover {
+  border-color: #bbb;
+  background-color: #f0f0ee;
+}
+
+.auth-social-icon {
+  width: 20px;
+  height: 20px;
+}
+
+/* Register step */
+
+.auth-back-btn {
+  align-self: flex-start;
+  background: none;
+  border: none;
+  padding: 0;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+}
+
+.auth-back-icon {
+  width: 16px;
+  height: 16px;
+}
+
+.auth-email-display {
+  width: 100%;
+  height: 56px;
+  padding: 0 8px;
+  background: #F1F0EC;
+  border-radius: 8px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.auth-email-text {
+  font-family: 'Geist', sans-serif;
+  font-size: 16px;
+  font-weight: 400;
+  color: #353241;
+}
+
+.auth-edit-btn {
+  background: none;
+  border: none;
+  font-family: 'Geist', sans-serif;
+  font-size: 16px;
+  font-weight: 600;
+  color: #18171D;
+  cursor: pointer;
+  padding: 0;
+}
+
+.auth-register-header {
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.auth-register-title {
+  font-family: 'Geist', sans-serif;
+  font-size: 18px;
+  font-weight: 500;
+  color: #353241;
+}
+
+.auth-register-subtitle {
+  font-family: 'Geist', sans-serif;
+  font-size: 16px;
+  font-weight: 400;
+  color: #5F5F69;
+}
+
+.auth-register-form {
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+}
+
+.auth-register-field-group {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.auth-password-field-group {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.auth-forgot-password-btn {
+  align-self: flex-end;
+  background: none;
+  border: none;
+  font-family: 'Geist', sans-serif;
+  font-size: 16px;
+  font-weight: 600;
+  color: #18171D;
+  cursor: pointer;
+  padding: 0;
+}
+
+.auth-forgot-content {
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+}
+
+.auth-forgot-title {
+  font-family: 'Geist', sans-serif;
+  font-size: 18px;
+  font-weight: 500;
+  color: #353241;
+}
+
+.auth-forgot-subtitle {
+  font-family: 'Geist', sans-serif;
+  font-size: 16px;
+  font-weight: 400;
+  color: #5F5F69;
+}
+
+.auth-forgot-resend {
+  font-family: 'Geist', sans-serif;
+  font-size: 16px;
+  font-weight: 400;
+  color: #5F5F69;
+  text-align: left;
+}
+
+.auth-forgot-resend-btn {
+  background: none;
+  border: none;
+  font-family: 'Geist', sans-serif;
+  font-size: 16px;
+  font-weight: 600;
+  color: #18171D;
+  cursor: pointer;
+  padding: 0;
+}
+
+.auth-password-wrapper {
+  width: 100%;
+  height: 56px;
+  position: relative;
+}
+
+.auth-password-input {
+  width: 100%;
+  height: 100%;
+  padding: 0 48px 0 16px;
+  border: 1px solid #E2E0E6;
+  border-radius: 8px;
+  font-family: 'Geist', sans-serif;
+  font-size: 16px;
+  font-weight: 600;
+  color: #353241;
+  outline: none;
+}
+
+.auth-password-input::placeholder {
+  font-family: 'Geist', sans-serif;
+  font-size: 16px;
+  font-weight: 600;
+  color: #6C6C77;
+}
+
+.auth-password-input:focus {
+  border-color: #353241;
+}
+
+.auth-password-input-error {
+  border-color: #e53935;
+}
+
+.auth-password-input-error:focus {
+  border-color: #e53935;
+}
+
+.auth-eye-btn {
+  position: absolute;
+  right: 16px;
+  top: 50%;
+  transform: translateY(-50%);
+  background: none;
+  border: none;
+  padding: 0;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+}
+
+.auth-password-hint {
+  font-family: 'Inter', sans-serif;
+  font-size: 12px;
+  font-weight: 400;
+  color: #6C6C77;
+}
+
+/* Profile step */
+
+.profile-title {
+  font-family: 'Inter', sans-serif;
+  font-size: 28px;
+  font-weight: 700;
+  color: #353241;
+}
+
+.profile-subtitle {
+  font-family: 'Inter', sans-serif;
+  font-size: 14px;
+  font-weight: 400;
+  color: #5F5F69;
+}
+
+.profile-avatar {
+  width: 90px;
+  height: 90px;
+  border-radius: 1500px;
+  background: #D9D9D9;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  position: relative;
+  cursor: pointer;
+}
+
+.profile-avatar-icon {
+  width: 48px;
+  height: 48px;
+}
+
+.profile-avatar-badge {
+  position: absolute;
+  bottom: 2px;
+  right: 2px;
+  width: 22px;
+  height: 22px;
+  border-radius: 50%;
+  background: #353241;
+  color: #fff;
+  font-size: 14px;
+  font-weight: 600;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.profile-form {
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+}
+
+.profile-name-row {
+  display: flex;
+  gap: 12px;
+}
+
+.profile-name-row .profile-field {
+  flex: 1;
+}
+
+.profile-field {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.profile-label {
+  font-family: 'Inter', sans-serif;
+  font-size: 14px;
+  font-weight: 500;
+  color: #353241;
+}
+
+.profile-username-error-text {
+  font-family: 'Geist', sans-serif;
+  font-size: 14px;
+  font-weight: 400;
+  color: #e53935;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.profile-username-suggestions {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.profile-username-try {
+  font-family: 'Geist', sans-serif;
+  font-size: 14px;
+  font-weight: 400;
+  color: #5F5F69;
+}
+
+.profile-username-chip {
+  background: #F1F0EC;
+  border: 1px solid #E2E0E6;
+  border-radius: 20px;
+  padding: 4px 12px;
+  font-family: 'Geist', sans-serif;
+  font-size: 14px;
+  font-weight: 400;
+  color: #353241;
+  cursor: pointer;
+}
+
+.profile-username-chip:hover {
+  background: #E5E5E8;
+}
+
+.profile-username-hint {
+  font-family: 'Inter', sans-serif;
+  font-size: 12px;
+  font-weight: 400;
+  color: #6C6C77;
+}
+
+.profile-replace-photo {
+  background: none;
+  border: none;
+  font-family: 'Inter', sans-serif;
+  font-size: 13px;
+  font-weight: 500;
+  color: #5F5F69;
+  text-decoration: underline;
+  cursor: pointer;
+  padding: 0;
+}
+
+.profile-avatar-error {
+  border: 2px solid #e53935;
+}
+
+.profile-avatar-error-text {
+  font-family: 'Geist', sans-serif;
+  font-size: 14px;
+  font-weight: 400;
+  color: #e53935;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.profile-avatar-warning-icon {
+  font-size: 16px;
+}
+
+.profile-avatar-preview {
+  width: 100%;
+  height: 100%;
+  border-radius: 1500px;
+  object-fit: cover;
+}
+
+/* Crop step */
+
+.crop-title {
+  font-family: 'Inter', sans-serif;
+  font-size: 22px;
+  font-weight: 700;
+  color: #353241;
+}
+
+.crop-subtitle {
+  font-family: 'Inter', sans-serif;
+  font-size: 13px;
+  font-weight: 400;
+  color: #5F5F69;
+  text-align: center;
+}
+
+.crop-container {
+  width: 100%;
+  aspect-ratio: 1;
+  border-radius: 12px;
+  overflow: hidden;
+  position: relative;
+  background: #F5F5F5;
+  cursor: grab;
+}
+
+.crop-container:active {
+  cursor: grabbing;
+}
+
+.crop-image {
+  position: absolute;
+  user-select: none;
+  pointer-events: auto;
+}
+
+.crop-circle-overlay {
+  position: absolute;
+  inset: 0;
+  border-radius: 12px;
+  box-shadow: 0 0 0 9999px rgba(255, 255, 255, 0.5);
+  border-radius: 50%;
+  pointer-events: none;
+}
+
+.crop-zoom-row {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.crop-zoom-out-icon {
+  width: 16px;
+  height: 16px;
+  flex-shrink: 0;
+}
+
+.crop-zoom-in-icon {
+  width: 20px;
+  height: 20px;
+  flex-shrink: 0;
+}
+
+.crop-slider-wrapper {
+  flex: 1;
+  display: flex;
+  align-items: center;
+}
+
+.crop-slider {
+  width: 100%;
+  height: 4px;
+  -webkit-appearance: none;
+  appearance: none;
+  background: #E2E0E6;
+  border-radius: 999px;
+  outline: none;
+}
+
+.crop-slider::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 18px;
+  height: 18px;
+  border-radius: 1500px;
+  background: #D9D9D9;
+  cursor: pointer;
+  border: none;
+}
+
+.crop-slider::-moz-range-thumb {
+  width: 18px;
+  height: 18px;
+  border-radius: 1500px;
+  background: #D9D9D9;
+  cursor: pointer;
+  border: none;
+}
+
+.crop-actions {
+  width: 100%;
+  display: flex;
+  gap: 12px;
+  align-items: center;
+}
+
+.crop-cancel-btn {
+  flex: 1;
+  background: none;
+  border: none;
+  font-family: 'Inter', sans-serif;
+  font-size: 14px;
+  font-weight: 500;
+  color: #5F5F69;
+  cursor: pointer;
+  padding: 0;
+}
+
+.crop-save-btn {
+  width: 60%;
+  padding: 8px 24px;
+  background: #18171D;
+  border: none;
+  border-radius: 8px;
+  font-family: 'Inter', sans-serif;
+  font-size: 16px;
+  font-weight: 500;
+  color: #FFFFFF;
+  cursor: pointer;
+}
+
+.crop-save-btn:hover {
+  background: #2a2930;
+}
+
+/* Upload failed step */
+
+.upload-failed-modal {
+  background: #FFFFFF;
+  border-radius: 20px;
+  padding: 32px;
+  width: 38.89vw;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.25);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 20px;
+}
+
+.upload-failed-title {
+  font-family: 'Geist', sans-serif;
+  font-size: 22px;
+  font-weight: 700;
+  color: #353241;
+}
+
+.upload-failed-subtitle {
+  font-family: 'Geist', sans-serif;
+  font-size: 13px;
+  font-weight: 400;
+  color: #5F5F69;
+}
+
+.upload-failed-box {
+  width: 100%;
+  aspect-ratio: 1;
+  background: #F1F0EC;
+  border-radius: 12px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+}
+
+.upload-failed-icon-wrapper {
+  width: 56px;
+  height: 56px;
+  background: #FFFFFF;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.upload-failed-box-text {
+  font-family: 'Geist', sans-serif;
+  font-size: 14px;
+  font-weight: 500;
+  color: #353241;
+}
+
+.upload-failed-actions {
+  width: 100%;
+  display: flex;
+  gap: 12px;
+  align-items: center;
+}
+
+.upload-failed-cancel-btn {
+  flex: 1;
+  background: none;
+  border: none;
+  font-family: 'Geist', sans-serif;
+  font-size: 14px;
+  font-weight: 500;
+  color: #5F5F69;
+  cursor: pointer;
+  padding: 0;
+}
+
+.upload-failed-retry-btn {
+  width: 60%;
+  padding: 8px 24px;
+  background: #18171D;
+  border: none;
+  border-radius: 8px;
+  font-family: 'Geist', sans-serif;
+  font-size: 16px;
+  font-weight: 500;
+  color: #FFFFFF;
+  cursor: pointer;
+}
+
+.upload-failed-retry-btn:hover {
+  background: #2a2930;
+}

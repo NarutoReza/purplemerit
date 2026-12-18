@@ -1,0 +1,397 @@
+.add-unavail-overlay {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: rgba(0, 0, 0, 0.3);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 100;
+}
+
+.add-unavail-modal {
+  width: 560px;
+  background: #fff;
+  padding: 28px;
+  border-radius: 18px;
+  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.2);
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+  max-height: 90vh;
+  overflow-y: auto;
+}
+
+/* Header */
+.add-unavail-header {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.add-unavail-header-text {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.add-unavail-title {
+  font-family: 'Manrope', sans-serif;
+  font-size: 20px;
+  font-weight: 600;
+  color: #18171D;
+  margin: 0;
+}
+
+.add-unavail-subtitle {
+  font-family: 'Manrope', sans-serif;
+  font-size: 13px;
+  font-weight: 400;
+  color: #5F5F69;
+  margin: 0;
+  line-height: 1.4;
+}
+
+.add-unavail-close {
+  background: none;
+  border: none;
+  cursor: pointer;
+  padding: 4px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+.add-unavail-close:hover svg path {
+  stroke: #18171D;
+}
+
+/* Calendar */
+.add-unavail-calendar {
+  border: 1px solid #E6E3DE;
+  border-radius: 12px;
+  padding: 16px;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.add-unavail-cal-nav {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.add-unavail-cal-arrow {
+  background: none;
+  border: none;
+  cursor: pointer;
+  padding: 4px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.add-unavail-cal-arrow:disabled {
+  cursor: default;
+  opacity: 0.4;
+}
+
+.add-unavail-cal-month {
+  font-family: 'Manrope', sans-serif;
+  font-size: 14px;
+  font-weight: 600;
+  color: #18171D;
+}
+
+.add-unavail-cal-grid {
+  display: grid;
+  grid-template-columns: repeat(7, 1fr);
+  gap: 0;
+}
+
+.add-unavail-cal-weekday {
+  font-family: 'Manrope', sans-serif;
+  font-size: 11px;
+  font-weight: 500;
+  color: #8A8A96;
+  text-align: center;
+  padding: 4px 0 8px;
+}
+
+.add-unavail-cal-cell {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  position: relative;
+  height: 36px;
+}
+
+.add-unavail-cal-day {
+  width: 100%;
+  height: 36px;
+  border: none;
+  border-radius: 0;
+  background: none;
+  font-family: 'Manrope', sans-serif;
+  font-size: 13px;
+  font-weight: 400;
+  color: #18171D;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  position: relative;
+  z-index: 1;
+  transition: background 0.15s;
+}
+
+.add-unavail-cal-day:hover:not(.past):not(.in-range):not(.range-start):not(.range-end) {
+  background: #F5F6F9;
+  border-radius: 8px;
+}
+
+.add-unavail-cal-day.past {
+  color: #8A8A96;
+  font-weight: 400;
+  cursor: default;
+}
+
+.add-unavail-cal-day.existing-unavail {
+  color: #8A8A96;
+  font-weight: 400;
+}
+
+/* Range styling — full rectangular blocks */
+.add-unavail-cal-day.in-range {
+  background: #E2E0E6;
+  border-radius: 0;
+  color: #18171D;
+  font-weight: 600;
+}
+
+.add-unavail-cal-day.range-start {
+  color: #fff;
+  border-radius: 8px 0 0 8px;
+  font-weight: 600;
+}
+
+.add-unavail-cal-day.range-start.single {
+  border-radius: 8px;
+}
+
+.add-unavail-cal-day.range-end {
+  color: #fff;
+  border-radius: 0 8px 8px 0;
+  font-weight: 600;
+}
+
+.add-unavail-cal-day.range-start.range-end:not(.single) {
+  border-radius: 8px;
+}
+
+/* Existing unavailable note */
+.add-unavail-existing-note {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.add-unavail-existing-note span {
+  font-family: 'Manrope', sans-serif;
+  font-size: 11px;
+  font-weight: 400;
+  color: #8A8A96;
+}
+
+/* Summary bar */
+.add-unavail-summary {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 10px 12px;
+  background: #F3F2F0;
+  border-radius: 10px;
+}
+
+.add-unavail-summary-icon {
+  width: 14px;
+  height: 14px;
+  flex-shrink: 0;
+}
+
+.add-unavail-summary span {
+  font-family: 'Manrope', sans-serif;
+  font-size: 13px;
+  font-weight: 600;
+  color: #18171D;
+}
+
+/* Note */
+.add-unavail-note-section {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.add-unavail-note-label {
+  font-family: 'Manrope', sans-serif;
+  font-size: 12px;
+  font-weight: 600;
+  color: #353241;
+}
+
+.add-unavail-note-input {
+  width: 100%;
+  padding: 10px 12px;
+  border: 1px solid #E2E0E6;
+  border-radius: 10px;
+  background: #fff;
+  font-family: 'Manrope', sans-serif;
+  font-size: 14px;
+  font-weight: 500;
+  color: #18171D;
+  outline: none;
+  box-sizing: border-box;
+}
+
+.add-unavail-note-input:focus {
+  border-color: #18171D;
+}
+
+/* Warning */
+/* Booked calls conflict */
+.add-unavail-conflict-banner {
+  background: #FFF4E5;
+  padding: 14px 16px;
+  border-radius: 12px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.add-unavail-conflict-header {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.add-unavail-conflict-header span {
+  font-family: 'Manrope', sans-serif;
+  font-size: 13px;
+  font-weight: 600;
+  color: #B06810;
+}
+
+.add-unavail-conflict-list {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.add-unavail-conflict-item {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.add-unavail-conflict-name {
+  font-family: 'Manrope', sans-serif;
+  font-size: 13px;
+  font-weight: 600;
+  color: #18171D;
+}
+
+.add-unavail-conflict-date {
+  font-family: 'Manrope', sans-serif;
+  font-size: 12px;
+  font-weight: 400;
+  color: #5F5F69;
+}
+
+.add-unavail-conflict-note {
+  font-family: 'Manrope', sans-serif;
+  font-size: 13px;
+  font-weight: 400;
+  color: #B06810;
+  margin: 0;
+  line-height: 1.5;
+}
+
+.add-unavail-warning {
+  padding: 14px 16px;
+  background: #FFF8F0;
+  border-radius: 10px;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.add-unavail-warning-title {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-family: 'Manrope', sans-serif;
+  font-size: 13px;
+  font-weight: 600;
+  color: #C4841D;
+}
+
+.add-unavail-warning-desc {
+  font-family: 'Manrope', sans-serif;
+  font-size: 12px;
+  font-weight: 400;
+  color: #C4841D;
+  margin: 0;
+  line-height: 1.5;
+}
+
+/* Actions */
+.add-unavail-actions {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 10px;
+}
+
+.add-unavail-cancel {
+  padding: 11px 18px;
+  border: 1px solid #E6E3DE;
+  border-radius: 10px;
+  background: #fff;
+  font-family: 'Manrope', sans-serif;
+  font-size: 14px;
+  font-weight: 600;
+  color: #18171D;
+  cursor: pointer;
+}
+
+.add-unavail-cancel:hover {
+  background: #F5F6F9;
+}
+
+.add-unavail-submit {
+  padding: 11px 18px;
+  border: 1px solid #E6E3DE;
+  border-radius: 10px;
+  font-family: 'Manrope', sans-serif;
+  font-size: 14px;
+  font-weight: 600;
+  color: #fff;
+  cursor: pointer;
+}
+
+.add-unavail-submit:disabled {
+  background: #ECEAE7;
+  color: #A09FA8;
+  border-color: #ECEAE7;
+  cursor: default;
+}
+
+.add-unavail-submit:not(:disabled):hover {
+  opacity: 0.9;
+}

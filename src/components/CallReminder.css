@@ -1,0 +1,164 @@
+.call-reminder {
+  position: fixed;
+  top: 24px;
+  right: 24px;
+  z-index: 9999;
+  background: #FFFFFF;
+  border-radius: 16px;
+  border: 1px solid #E2E0E6;
+  box-shadow: 0 8px 32px #0000002E;
+  padding: 16px;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  animation: call-reminder-slide-in 0.3s ease-out;
+}
+
+@keyframes call-reminder-slide-in {
+  from {
+    opacity: 0;
+    transform: translateY(-12px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* Data section */
+.call-reminder-data {
+  display: flex;
+  gap: 12px;
+  align-items: flex-start;
+}
+
+.call-reminder-avatar {
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  background: #F5F6F9;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-family: 'Manrope', sans-serif;
+  font-size: 15px;
+  font-weight: 600;
+  color: #353241;
+  flex-shrink: 0;
+}
+
+.call-reminder-info {
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+  flex: 1;
+}
+
+.call-reminder-label {
+  font-family: 'Manrope', sans-serif;
+  font-size: 11px;
+  font-weight: 600;
+  color: #5F5F69;
+}
+
+.call-reminder-title {
+  font-family: 'Manrope', sans-serif;
+  font-size: 15px;
+  font-weight: 600;
+  color: #18171D;
+}
+
+.call-reminder-meta {
+  font-family: 'Manrope', sans-serif;
+  font-size: 12px;
+  font-weight: 400;
+  color: #5F5F69;
+}
+
+.call-reminder-close {
+  background: none;
+  border: none;
+  padding: 0;
+  cursor: pointer;
+  color: #8A8A96;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 12px;
+  height: 12px;
+  flex-shrink: 0;
+}
+
+.call-reminder-close:hover {
+  color: #353241;
+}
+
+/* Buttons section */
+.call-reminder-actions {
+  display: flex;
+  gap: 8px;
+}
+
+.call-reminder-snooze {
+  padding: 8px 14px;
+  border: 1px solid #E2E0E6;
+  border-radius: 10px;
+  background: #FFFFFF;
+  font-family: 'Manrope', sans-serif;
+  font-size: 13px;
+  font-weight: 600;
+  color: #18171D;
+  cursor: pointer;
+}
+
+.call-reminder-snooze:hover {
+  background: #F5F6F9;
+}
+
+.call-reminder-lobby {
+  padding: 8px 14px;
+  border: none;
+  border-radius: 10px;
+  font-family: 'Manrope', sans-serif;
+  font-size: 13px;
+  font-weight: 600;
+  color: #FFFFFF;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+}
+
+.call-reminder-lobby img,
+.call-reminder-lobby svg {
+  width: 14px;
+  height: 14px;
+}
+
+.call-reminder-lobby:hover {
+  opacity: 0.9;
+}
+
+/* Live state */
+.call-reminder-live {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-family: 'Manrope', sans-serif;
+  font-size: 11px;
+  font-weight: 600;
+  color: #BE2828;
+}
+
+.call-reminder-live-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: #D94848;
+  flex-shrink: 0;
+}
+
+.call-reminder-lobby-live {
+  background: #D94848;
+}

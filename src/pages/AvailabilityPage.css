@@ -1,0 +1,800 @@
+.availability-page {
+  padding: 28px 48px 48px;
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+  min-height: 100vh;
+  position: relative;
+  padding-bottom: 80px;
+}
+
+/* Back link */
+.availability-back {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  background: none;
+  border: none;
+  cursor: pointer;
+  font-family: 'Manrope', sans-serif;
+  font-size: 13px;
+  font-weight: 500;
+  color: #5F5F69;
+  padding: 0;
+  width: fit-content;
+}
+
+.availability-back img {
+  width: 14px;
+  height: 14px;
+}
+
+.availability-back:hover {
+  color: #18171D;
+}
+
+/* Header */
+.availability-header {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.availability-header-left {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  flex: 1;
+}
+
+.availability-title {
+  font-family: 'Manrope', sans-serif;
+  font-size: 24px;
+  font-weight: 600;
+  color: #18171D;
+  margin: 0;
+}
+
+.availability-subtitle {
+  font-family: 'Manrope', sans-serif;
+  font-size: 14px;
+  font-weight: 400;
+  color: #5F5F69;
+  margin: 0;
+}
+
+.availability-header-right {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.availability-timezone {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  padding: 10px 14px;
+  border: 1px solid #E2E0E6;
+  border-radius: 10px;
+  background: #fff;
+  font-family: 'Manrope', sans-serif;
+  font-size: 13px;
+  font-weight: 500;
+  color: #353241;
+  cursor: pointer;
+}
+
+.availability-timezone img {
+  width: 14px;
+  height: 14px;
+}
+
+.availability-save-btn {
+  padding: 11px 18px;
+  border: none;
+  border-radius: 10px;
+  background: #ECEAE7;
+  font-family: 'Manrope', sans-serif;
+  font-size: 14px;
+  font-weight: 600;
+  color: #A09FA8;
+  cursor: default;
+}
+
+.availability-save-btn.active {
+  background: #18171D;
+  color: #FFFFFF;
+  cursor: pointer;
+}
+
+/* Content layout */
+.availability-content {
+  display: flex;
+  gap: 20px;
+  align-items: flex-start;
+}
+
+.availability-left {
+  flex: 1;
+  min-width: 0;
+}
+
+.availability-right {
+  width: 320px;
+  flex-shrink: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+/* Card */
+.availability-card {
+  border: 1px solid #E2E0E6;
+  border-radius: 10px;
+  background: #fff;
+  padding: 20px;
+}
+
+.availability-card-header {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  margin-bottom: 20px;
+}
+
+.availability-card-title {
+  font-family: 'Manrope', sans-serif;
+  font-size: 15px;
+  font-weight: 600;
+  color: #18171D;
+  margin: 0;
+}
+
+.availability-card-desc {
+  font-family: 'Manrope', sans-serif;
+  font-size: 13px;
+  font-weight: 400;
+  color: #5F5F69;
+  margin: 0;
+  line-height: 1.5;
+}
+
+.availability-card-desc-sm {
+  font-family: 'Manrope', sans-serif;
+  font-size: 12px;
+  font-weight: 400;
+  color: #5F5F69;
+  margin: 0;
+  line-height: 1.5;
+}
+
+/* Day rows */
+.availability-days {
+  display: flex;
+  flex-direction: column;
+}
+
+.availability-day-row {
+  display: flex;
+  align-items: center;
+  padding: 12px 0;
+  border-top: 1px solid #E2E0E6;
+  gap: 16px;
+}
+
+.availability-day-row:last-child {
+  border-bottom: 1px solid #E2E0E6;
+}
+
+.availability-day-check {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-width: 130px;
+  cursor: pointer;
+}
+
+.availability-checkbox {
+  display: none;
+}
+
+.availability-checkbox-custom {
+  width: 20px;
+  height: 20px;
+  border: 1.5px solid #D8D5CF;
+  border-radius: 5px;
+  background: #FFFFFF;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  transition: all 0.15s;
+}
+
+.availability-day-name {
+  font-family: 'Manrope', sans-serif;
+  font-size: 14px;
+  font-weight: 600;
+  color: #18171D;
+}
+
+.availability-day-disabled {
+  font-weight: 500;
+  color: #8A8A96;
+}
+
+.availability-day-slots {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex: 1;
+  flex-wrap: wrap;
+  min-width: 0;
+}
+
+.availability-slot-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 7px 12px;
+  border: 1px solid #D8D5CF;
+  border-radius: 8px;
+  background: #fff;
+  font-family: 'Manrope', sans-serif;
+  font-size: 13px;
+  font-weight: 500;
+  color: #18171D;
+  white-space: nowrap;
+}
+
+.availability-add-slot {
+  width: 30px;
+  height: 30px;
+  border: 1px solid #E2E0E6;
+  border-radius: 8px;
+  background: #fff;
+  font-family: 'Manrope', sans-serif;
+  font-size: 16px;
+  font-weight: 500;
+  color: #353241;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+.availability-add-slot:hover {
+  background: #F5F6F9;
+}
+
+.availability-unavailable-text {
+  font-family: 'Manrope', sans-serif;
+  font-size: 13px;
+  font-weight: 400;
+  color: #9695A0;
+}
+
+.availability-copy-btn {
+  background: none;
+  border: none;
+  font-family: 'Manrope', sans-serif;
+  font-size: 12px;
+  font-weight: 500;
+  color: #8A8A96;
+  cursor: pointer;
+  padding: 4px 8px;
+  flex-shrink: 0;
+}
+
+.availability-copy-btn:hover {
+  color: #18171D;
+}
+
+/* Info note */
+.availability-info-note {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  margin-top: 20px;
+  padding: 12px 14px;
+  background: #F5F6F9;
+  border-radius: 10px;
+}
+
+.availability-info-note img {
+  width: 14px;
+  height: 14px;
+  flex-shrink: 0;
+  margin-top: 1px;
+}
+
+.availability-info-note span {
+  font-family: 'Manrope', sans-serif;
+  font-size: 12px;
+  font-weight: 400;
+  color: #353241;
+  line-height: 1.5;
+}
+
+/* Unavailable days */
+.availability-unavail-item {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 10px 12px;
+  background: #F5F6F9;
+  border: none;
+  border-radius: 10px;
+}
+
+.availability-unavail-date {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  min-width: 40px;
+}
+
+.availability-unavail-month {
+  font-family: 'Manrope', sans-serif;
+  font-size: 12px;
+  font-weight: 600;
+  color: #8A8A96;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+}
+
+.availability-unavail-range {
+  font-family: 'Manrope', sans-serif;
+  font-size: 15px;
+  font-weight: 600;
+  color: #18171D;
+}
+
+.availability-unavail-info {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  flex: 1;
+}
+
+.availability-unavail-title {
+  font-family: 'Manrope', sans-serif;
+  font-size: 13px;
+  font-weight: 600;
+  color: #18171D;
+}
+
+.availability-unavail-desc {
+  font-family: 'Manrope', sans-serif;
+  font-size: 12px;
+  font-weight: 400;
+  color: #5F5F69;
+}
+
+.availability-unavail-remove {
+  background: none;
+  border: none;
+  cursor: pointer;
+  padding: 4px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+.availability-unavail-remove:hover svg path {
+  stroke: #18171D;
+}
+
+.availability-add-unavail-btn {
+  width: 100%;
+  padding: 8px 14px;
+  border: 1px solid #E2E0E6;
+  border-radius: 10px;
+  background: #fff;
+  font-family: 'Manrope', sans-serif;
+  font-size: 13px;
+  font-weight: 600;
+  color: #18171D;
+  cursor: pointer;
+  text-align: center;
+}
+
+.availability-add-unavail-btn:hover {
+  background: #F5F6F9;
+}
+
+/* Conflict banner */
+.availability-conflict-banner {
+  background: #FFF4E5;
+  padding: 14px 16px;
+  border-radius: 12px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.availability-conflict-header {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.availability-conflict-header span {
+  font-family: 'Manrope', sans-serif;
+  font-size: 13px;
+  font-weight: 600;
+  color: #B06810;
+}
+
+.availability-conflict-list {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.availability-conflict-item {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.availability-conflict-name {
+  font-family: 'Manrope', sans-serif;
+  font-size: 13px;
+  font-weight: 600;
+  color: #18171D;
+}
+
+.availability-conflict-date {
+  font-family: 'Manrope', sans-serif;
+  font-size: 12px;
+  font-weight: 400;
+  color: #5F5F69;
+}
+
+.availability-conflict-note {
+  font-family: 'Manrope', sans-serif;
+  font-size: 13px;
+  font-weight: 400;
+  color: #B06810;
+  margin: 0;
+  line-height: 1.5;
+}
+
+/* Booking rules */
+.availability-rules {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.availability-rule-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.availability-rule-label {
+  font-family: 'Manrope', sans-serif;
+  font-size: 13px;
+  font-weight: 500;
+  color: #353241;
+}
+
+.availability-rule-select-wrapper {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  padding: 7px 10px;
+  background: #F5F6F9;
+  border: none;
+  border-radius: 8px;
+  cursor: pointer;
+  position: relative;
+}
+
+.availability-rule-select {
+  padding: 0;
+  border: none;
+  background: transparent;
+  font-family: 'Manrope', sans-serif;
+  font-size: 13px;
+  font-weight: 500;
+  color: #18171D;
+  cursor: pointer;
+  appearance: none;
+  -webkit-appearance: none;
+}
+
+.availability-rule-select-wrapper svg {
+  width: 11px;
+  height: 11px;
+  flex-shrink: 0;
+}
+
+.availability-reset-link {
+  background: none;
+  border: none;
+  font-family: 'Manrope', sans-serif;
+  font-size: 12px;
+  font-weight: 600;
+  color: #353241;
+  cursor: pointer;
+  padding: 8px 0 0;
+  text-decoration: none;
+}
+
+.availability-reset-link:hover {
+  color: #18171D;
+}
+
+/* Right column cards */
+.availability-right .availability-card {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.availability-barter-status {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+}
+
+.availability-barter-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: #18171D;
+  flex-shrink: 0;
+  margin-top: 5px;
+}
+
+.availability-barter-info {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.availability-barter-label {
+  font-family: 'Manrope', sans-serif;
+  font-size: 13px;
+  font-weight: 600;
+  color: #18171D;
+  line-height: 1.4;
+}
+
+.availability-barter-desc {
+  font-family: 'Manrope', sans-serif;
+  font-size: 12px;
+  font-weight: 400;
+  color: #5F5F69;
+  line-height: 1.5;
+}
+
+/* Bottom bar */
+.availability-bottom-bar {
+  position: fixed;
+  bottom: 20px;
+  left: 266px;
+  right: 0;
+  display: flex;
+  justify-content: flex-end;
+  padding-right: 48px;
+  z-index: 10;
+  pointer-events: none;
+}
+
+.availability-bottom-pill {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  width: auto;
+  height: auto;
+  padding: 10px 10px 10px 16px;
+  border: 1px solid #E2E0E6;
+  border-radius: 999px;
+  background: #FFFFFF;
+  box-shadow: 0 8px 24px 0 rgba(0, 0, 0, 0.14);
+  pointer-events: auto;
+}
+
+.availability-bottom-pill > svg {
+  width: 16px;
+  height: 16px;
+  flex-shrink: 0;
+}
+
+.availability-bottom-text {
+  display: flex;
+  flex-direction: column;
+  gap: 1px;
+}
+
+.availability-bottom-label {
+  font-family: 'Manrope', sans-serif;
+  font-size: 11px;
+  font-weight: 500;
+  color: #5F5F69;
+}
+
+.availability-bottom-url {
+  font-family: 'Manrope', sans-serif;
+  font-size: 13px;
+  font-weight: 600;
+  color: #18171D;
+}
+
+.availability-bottom-copy {
+  padding: 8px 14px;
+  border: 1px solid #E2E0E6;
+  border-radius: 999px;
+  background: #FFFFFF;
+  font-family: 'Manrope', sans-serif;
+  font-size: 13px;
+  font-weight: 600;
+  color: #18171D;
+  cursor: pointer;
+}
+
+.availability-bottom-copy:hover {
+  background: #F5F6F9;
+}
+
+.availability-bottom-open {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 8px 14px;
+  border: none;
+  border-radius: 999px;
+  font-family: 'Manrope', sans-serif;
+  font-size: 13px;
+  font-weight: 600;
+  color: #fff;
+  cursor: pointer;
+}
+
+.availability-bottom-open img {
+  width: 14px;
+  height: 14px;
+}
+
+.availability-bottom-open:hover {
+  opacity: 0.9;
+}
+
+/* Save toast */
+.availability-toast {
+  position: fixed;
+  bottom: 32px;
+  left: 50%;
+  transform: translateX(-50%);
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 12px 16px;
+  border-radius: 12px;
+  background: #2E9260;
+  box-shadow: 0 4px 16px rgba(0, 0, 0, 0.25);
+  z-index: 200;
+  animation: toast-in 0.3s ease;
+}
+
+.availability-toast span {
+  font-family: 'Manrope', sans-serif;
+  font-size: 13px;
+  font-weight: 500;
+  color: #FFFFFF;
+  white-space: nowrap;
+}
+
+@keyframes toast-in {
+  from {
+    opacity: 0;
+    transform: translateX(-50%) translateY(12px);
+  }
+  to {
+    opacity: 1;
+    transform: translateX(-50%) translateY(0);
+  }
+}
+
+/* Leave confirmation modal */
+.availability-leave-overlay {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: rgba(0, 0, 0, 0.3);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 300;
+}
+
+.availability-leave-modal {
+  width: 440px;
+  background: #FFFFFF;
+  padding: 24px;
+  border-radius: 18px;
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.2);
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.availability-leave-title {
+  font-family: 'Manrope', sans-serif;
+  font-size: 18px;
+  font-weight: 600;
+  color: #18171D;
+  margin: 0;
+}
+
+.availability-leave-desc {
+  font-family: 'Manrope', sans-serif;
+  font-size: 14px;
+  font-weight: 400;
+  color: #5F5F69;
+  margin: 0;
+  line-height: 1.5;
+}
+
+.availability-leave-actions {
+  display: flex;
+  gap: 10px;
+}
+
+.availability-leave-discard {
+  flex: 1;
+  padding: 11px 18px;
+  border: 1px solid #E2E0E6;
+  border-radius: 10px;
+  background: #fff;
+  font-family: 'Manrope', sans-serif;
+  font-size: 14px;
+  font-weight: 600;
+  color: #18171D;
+  cursor: pointer;
+}
+
+.availability-leave-discard:hover {
+  background: #F5F6F9;
+}
+
+.availability-leave-save {
+  flex: 1;
+  padding: 11px 18px;
+  border: none;
+  border-radius: 10px;
+  background: #18171D;
+  font-family: 'Manrope', sans-serif;
+  font-size: 14px;
+  font-weight: 600;
+  color: #FFFFFF;
+  cursor: pointer;
+}
+
+.availability-leave-save:hover {
+  opacity: 0.9;
+}
+
+.availability-leave-keep {
+  background: none;
+  border: none;
+  font-family: 'Manrope', sans-serif;
+  font-size: 13px;
+  font-weight: 600;
+  color: #353241;
+  cursor: pointer;
+  padding: 0;
+  text-align: center;
+}
+
+.availability-leave-keep:hover {
+  text-decoration: underline;
+}

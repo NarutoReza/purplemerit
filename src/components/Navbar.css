@@ -1,0 +1,70 @@
+.navbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 16px 32px;
+  background-color: #F5F5F5;
+  border-bottom: 1px solid #e5e5e5;
+}
+
+.navbar-logo .logo-placeholder {
+  width: 80px;
+  height: 24px;
+  background-color: #BFBFBF;
+  border-radius: 4px;
+}
+
+.navbar-links {
+  display: flex;
+  list-style: none;
+  gap: 32px;
+  background-color: #FFFFFF;
+  padding: 6px 16px;
+  border-radius: 6px;
+}
+
+.navbar-links a {
+  text-decoration: none;
+  color: #737373;
+  font-size: 14px;
+  font-weight: 400;
+}
+
+.navbar-links a:hover {
+  color: #333;
+}
+
+.navbar-actions {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+}
+
+.btn-sign-in {
+  background: none;
+  border: none;
+  font-size: 14px;
+  color: #000100;
+  cursor: pointer;
+  padding: 0;
+  font-family: inherit;
+}
+
+.btn-sign-in:hover {
+  color: #000;
+}
+
+.btn-join {
+  background-color: #1E1E1E;
+  color: #FFFFFF;
+  border: 1px solid #1E1E1E;
+  border-radius: 6px;
+  padding: 8px 16px;
+  font-size: 14px;
+  font-family: inherit;
+  cursor: pointer;
+}
+
+.btn-join:hover {
+  background-color: #333;
+}

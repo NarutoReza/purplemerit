@@ -1,0 +1,12 @@
+.main-layout {
+  display: flex;
+  min-height: 100vh;
+}
+
+.main-content {
+  flex: 1;
+  min-width: 0;
+  background: #FAFAFA;
+  overflow-y: auto;
+  padding-top: 24px;
+}
